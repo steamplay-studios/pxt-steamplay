@@ -178,6 +178,10 @@ light up while each note plays and turn off at the end of the note, so two light
 For high and low notes, open the block's "+" to choose the split note on the piano keys: high = that note and higher,
 low = that note and lower. Without it, the split is halfway through each song's notes.
 
+**Every N notes:** "sync pin [P1] to [song] every [3] notes, starting on note [1]" flashes on every 3rd note.
+Give several lights the same "every" and different starts for a chase, one light per note, eg three lights every 3,
+starting on 1, 2 and 3. Mix different "every" numbers and some lights sometimes flash together.
+
 **On** keeps the light fully on while its music plays (through rests too), **off** keeps it off. Use them inside
 "on music" for big moments, eg if note = 40, switch every light to on.
 
@@ -289,7 +293,7 @@ off both boards.
 MIT. Copyright (c) 2026 STEAMplay Studios.
 
 Includes code from Kitronik's pxt-kitronik-I2C-16-servo and pxt-kitronik-motor-driver extensions,
-MIT licence, Copyright (c) 2017 Kitronik Ltd.
+MIT licence, Copyright (c) 2017 Kitronik Ltd. Both notices are in the LICENSE file.
 
 ## Supported targets
 

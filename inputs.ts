@@ -174,6 +174,7 @@ namespace steamplayInputs {
     let started = false
     let needLogo = false      // poll the logo at all
     let logoCombos = false    // A+logo / B+logo blocks are used
+    let usesAB = false        // an A+B block is used (read MakeCode's A+B too, for its simulator)
     let hasDouble: boolean[] = [false, false, false, false]
 
     function eventValue(kind: number, inp: number): number {
@@ -500,8 +501,11 @@ namespace steamplayInputs {
 
     function poll() {
         const now = control.millis()
-        const a = input.buttonIsPressed(Button.A)
-        const b = input.buttonIsPressed(Button.B)
+        // Also read MakeCode's own "A+B": in MakeCode's simulator this shows its A+B button and
+        // makes it press both. On a real micro:bit it's the same as A and B together.
+        const ab = usesAB && input.buttonIsPressed(Button.AB)
+        const a = ab || input.buttonIsPressed(Button.A)
+        const b = ab || input.buttonIsPressed(Button.B)
         // The logo only exists on V2, and reading it on V1 would show error 927.
         let l = needLogo && steamplayCore.isV2() ? readLogo(now) : false
         // A or B pressed while the finger has just left the logo: the logo tap is over now,
@@ -547,6 +551,7 @@ namespace steamplayInputs {
     }
 
     function register(kind: number, inp: number, handler: () => void) {
+        if (inp == IN_AB) usesAB = true
         if (inp == IN_LOGO || isCombo(inp)) needLogo = true
         if (isCombo(inp)) logoCombos = true
         control.onEvent(steamplayCore.EVENT_SRC_INPUTS, eventValue(kind, inp), handler)
@@ -694,6 +699,7 @@ namespace steamplayInputs {
     //% group="Safety" weight=60
     export function emergencyStop(holdThis: SteamplayStopInput) {
         if (holdThis == IN_LOGO || isCombo(holdThis)) needLogo = true
+        if (holdThis == IN_AB) usesAB = true
         addStop(holdThis, 3000)
     }
 

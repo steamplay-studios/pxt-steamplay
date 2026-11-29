@@ -1,4 +1,4 @@
-# STEAMplay - bench test sheet (v0.7.0)
+# STEAMplay - bench test sheet (v0.8.0)
 
 Load the extension's test project (`test.ts`) onto a micro:bit V2.
 The screen shows **S** (single), **D** (double), **L** (long). A+logo / B+logo show S or L with the centre dot.
@@ -7,7 +7,12 @@ Contacts: wire P1 to GND through a switch or swinging contact; the bottom row co
 Pin stop: a push button between P2 and GND. Beat light: an LED and resistor from P8 to GND.
 Rows 1–27 are from v0.1.0; rows 28–50 from v0.2.0; rows 51–64 from v0.3.0; rows with letters (eg 41b) are newer.
 
-**New in v0.7.0, test these first:**
+**New in v0.8.0, test these first:**
+- New block "sync pin [P1] to [song] every [3] notes, starting on note [1]". Row 41m.
+- A+B now works with MakeCode's own simulator A+B button (it appears when an A+B block is used). Row 8b.
+- LICENSE now includes Kitronik's MIT notice. Sync pin hover note: "(choose the same song)".
+
+**From v0.7.0 (test if not done yet):**
 - A light synced inside "on music" (eg if note = 1, sync pin P1 … every note) now lights for that note, not from
   the next one. Rows 41k, 41l.
 - Drive setup and micro drive setup: directions are now "clockwise (+)" / "anticlockwise (-)" and the block says
@@ -61,6 +66,7 @@ Tick each row and note anything odd in the last column.
 | 6 | Tap A, then hold A 1.5 s | S, then L | | |
 | 7 | Repeat 1-6 on B | Same, top-right | | |
 | 8 | Press A and B together, let go | S, top-middle (never A or B) | | |
+| 8b | In MakeCode's own simulator (on screen), with the test project loaded: click its A+B button | S, top-middle (A+B single press) | | |
 | 9 | Press A, then B a moment later, let go | S, top-middle | | |
 | 10 | Double tap A+B | D, top-middle | | |
 | 11 | Ask a few kids to double tap A | Most get D, not S S | | Window feels: too short / right / too long |
@@ -145,6 +151,7 @@ Tick each row and note anything odd in the last column.
 | 41j | "sync pin P1 to Can-Can high notes", open "+", split at Middle C; then High C. Then the same with low notes | High: the chosen note and higher light. Low: the chosen note and lower light | | |
 | 41l | In "on music [Can-Can] note": if note = 20, sync pins P1 and P2 to Can-Can **on**; if note = 30, **off** | Both lights stay on from note 20 (through gaps), off from note 30, back to normal next song | | |
 | 41k | P1 synced to beat in on start. In "on music [Can-Can] note": if note = 10, sync pin P1 to Can-Can every note. Play Can-Can, then Can-Can again | Changes at note 10; next time it starts on the beat again | | |
+| 41m | Three LEDs on P0, P1, P2: "sync pin … to Can-Can every 3 notes", starting on note 1, 2 and 3. Play Can-Can | One light per note, taking turns 1-2-3-1-2-3; all off at the end | | |
 | 41f | "unsync pin P8" | Light turns off and stops following | | |
 
 ## Every sound and song (ear check)

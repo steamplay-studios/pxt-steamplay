@@ -487,7 +487,9 @@ namespace steamplayMusic {
     let lightModes: number[] = []
     let lightPeriodSet: boolean[] = []
     let lightPick: number[] = []   // which music each light follows (SteamplayMusicPick)
-    let lightSplit: number[] = []  // high/low split in Hz (0 = halfway through the song's range)
+    let lightSplit: number[] = []  // high/low split in Hz (0 = halfway through the song's range);
+                                   // for "every N notes" it holds N * 10 + start note
+    const MODE_EVERY_NTH = 100     // "sync pin … every [N] notes, starting on note [k]" (own block, not in the menu)
     // Lights changed inside an "on music" block go back to how they were when the music ends.
     let backPins: number[] = []
     let backWas: boolean[] = []    // was synced before
@@ -575,6 +577,11 @@ namespace steamplayMusic {
             else if (m == SteamplaySyncMode.LowNotes) setLight(i, f > 0 && (lightSplit[i] > 0 ? f <= mid : f < mid) ? 1023 : 0)
             else if (m == SteamplaySyncMode.OddNotes) setLight(i, f > 0 && noteNo % 2 == 1 ? 1023 : 0)
             else if (m == SteamplaySyncMode.EvenNotes) setLight(i, f > 0 && noteNo % 2 == 0 ? 1023 : 0)
+            else if (m == MODE_EVERY_NTH) {
+                const every = Math.idiv(lightSplit[i], 10)
+                const first = lightSplit[i] % 10
+                setLight(i, f > 0 && noteNo >= first && (noteNo - first) % every == 0 ? 1023 : 0)
+            }
             else if (m == SteamplaySyncMode.Energy) {
                 let level = 0
                 if (big) level = 1023
@@ -592,7 +599,7 @@ namespace steamplayMusic {
         for (let i = 0; i < lightPins.length; i++) {
             const m = lightModes[i]
             if (m == SteamplaySyncMode.EveryNote || m == SteamplaySyncMode.HighNotes || m == SteamplaySyncMode.LowNotes
-                || m == SteamplaySyncMode.OddNotes || m == SteamplaySyncMode.EvenNotes) setLight(i, 0)
+                || m == SteamplaySyncMode.OddNotes || m == SteamplaySyncMode.EvenNotes || m == MODE_EVERY_NTH) setLight(i, 0)
         }
     }
 
@@ -866,7 +873,7 @@ namespace steamplayMusic {
 
     /**
      * A light on this pin follows the music, from now on. Usually goes in on start. Inside "on music" it changes
-     * the light for that song only. + split: only for high and low notes. Wire an LED and resistor from the pin to GND.
+     * the light for that song only (choose the same song). + split: only for high and low notes. Wire an LED and resistor from the pin to GND.
      * @param pin the pin for the light, eg: SteamplayPin.P1
      * @param pick which music the light follows, eg: SteamplayMusicPick.AnySong
      * @param mode how the light follows the music, eg: SteamplaySyncMode.Beat
@@ -887,6 +894,32 @@ namespace steamplayMusic {
             rememberLight(pin)
         }
         applySync(pin, pick, mode, split ? split : 0)
+    }
+
+    /**
+     * A light that flashes on every Nth note, starting on the note you choose. Lights take turns if you give
+     * each the same "every" and a different start, eg 3 lights: every 3, starting on 1, 2 and 3.
+     * @param pin the pin for the light, eg: SteamplayPin.P1
+     * @param pick which music the light follows, eg: SteamplayMusicPick.AnySong
+     * @param every flash on every this many notes (2 to 6), eg: 3
+     * @param start the first note it flashes on (1 to "every"), eg: 1
+     */
+    //% blockId=steamplay_sync_pin_every
+    //% block="sync pin $pin to $pick every $every notes, starting on note $start"
+    //% pin.defl=SteamplayPin.P1 pick.defl=SteamplayMusicPick.AnySong
+    //% every.min=2 every.max=6 every.defl=3 start.min=1 start.max=6 start.defl=1
+    //% inlineInputMode=inline
+    //% group="Light sync" weight=69 blockGap=8
+    export function syncPinEvery(pin: SteamplayPin, pick: SteamplayMusicPick, every: number, start: number) {
+        setup()
+        if (!steamplayCore.claimPin(pin, "lights")) return
+        if (steamplayCore.inMusicMove()) {
+            if (steamplayCore.musicNow() == 0) return
+            rememberLight(pin)
+        }
+        const n = Math.max(2, Math.min(6, Math.round(every)))
+        const k = Math.max(1, Math.min(n, Math.round(start)))
+        applySync(pin, pick, MODE_EVERY_NTH, n * 10 + k)
     }
 
     function applySync(pin: number, pick: number, mode: number, split: number) {
@@ -984,7 +1017,7 @@ namespace steamplayMusic {
     //% blockId=steamplay_unsync_pin
     //% block="unsync pin $pin"
     //% pin.defl=SteamplayPin.P1
-    //% group="Light sync" weight=69
+    //% group="Light sync" weight=68
     export function unsyncPin(pin: SteamplayPin) {
         if (steamplayCore.inMusicMove()) {
             if (steamplayCore.musicNow() == 0) return
