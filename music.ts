@@ -102,6 +102,8 @@ enum SteamplaySong {
     HumptyDumpty = 37,
     //% block="Christmas: Jingle Bells"
     JingleBells = 13,
+    //% block="Christmas: Jingle Bells (long version)"
+    JingleBellsLong = 39,
     //% block="Christmas: Deck the Halls"
     DeckTheHalls = 14,
     //% block="Christmas: We Wish You a Merry Christmas"
@@ -264,6 +266,8 @@ enum SteamplayMusicPick {
     SongHumptyDumpty = 137,
     //% block="Christmas: Jingle Bells"
     SongJingleBells = 113,
+    //% block="Christmas: Jingle Bells (long version)"
+    SongJingleBellsLong = 139,
     //% block="Christmas: Deck the Halls"
     SongDeckTheHalls = 114,
     //% block="Christmas: We Wish You a Merry Christmas"
@@ -363,6 +367,7 @@ namespace steamplayMusic {
             case 35: return "120|8|D4:2 D4:2 G4:4 D4:2 D4:2 G4:4 A4:2 A4:2 B4:4 A4:2 A4:2 B4:4 !D5:4 D4:4 !D5:4 D4:4 D5:2 C5:2 B4:4 D5:2 C5:2 !B4:4"
             case 36: return "120|12|E4:2 F4:2 G4:2 G4:2 A4:2 B4:2 C5:6 G4:2 E4:2 F4:2 G4:2 G4:2 A4:2 B4:2 C5:6 G4:2 C5:2 C5:2 B4:2 B4:2 A4:2 A4:2 G4:6 G4:2 A4:2 G4:2 F4:2 E4:2 D4:2 !C4:6"
             case 37: return "120|12|E4:4 G4:2 F4:4 A4:2 G4:2 A4:2 B4:2 C5:6 E4:4 G4:2 F4:4 A4:2 G4:2 E4:2 C4:2 D4:6 E4:2 E4:2 G4:2 F4:2 F4:2 A4:2 G4:2 A4:2 B4:2 C5:6 E5:2 E5:2 C5:2 F5:2 F5:2 E5:2 D5:2 C5:2 B4:2 !C5:6"
+            case 39: return "180|16|G4:4 E5:4 D5:4 C5:4 G4:12 R:4 G4:4 E5:4 D5:4 C5:4 A4:12 R:4 A4:4 F5:4 E5:4 D5:4 B4:12 R:4 G5:4 G5:4 F5:4 D5:4 !E5:12 R:4 G4:4 E5:4 D5:4 C5:4 G4:12 R:4 G4:4 E5:4 D5:4 C5:4 A4:12 A4:4 A4:4 F5:4 E5:4 D5:4 G5:4 G5:4 G5:4 G5:4 A5:4 G5:4 F5:4 D5:4 !C5:8 R:8 !E5:4 E5:4 E5:8 E5:4 E5:4 E5:8 E5:4 G5:4 C5:6 D5:2 !E5:16 F5:4 F5:4 F5:6 F5:2 F5:4 E5:4 E5:4 E5:2 E5:2 E5:4 D5:4 D5:4 E5:4 D5:8 !G5:8 E5:4 E5:4 E5:8 E5:4 E5:4 E5:8 E5:4 G5:4 C5:6 D5:2 !E5:16 F5:4 F5:4 F5:6 F5:2 F5:4 E5:4 E5:4 E5:2 E5:2 G5:4 G5:4 F5:4 D5:4 !C5:16" // public domain (James Lord Pierpont, 1857)
             case 38: return "110|16|C5:2 C5:2 C5:2 F5:2 F5:2 F5:4 E5:2 F5:2 G5:2 A5:2 A#5:2 G5:2 A5:8 C6:4 G5:4 A5:8 C6:4 G5:2 A5:2 A#5:4 A5:2 A#5:2 C6:4 D6:2 A#5:2 A5:2 F5:2 G5:4 !F5:12"
         }
         return ""

@@ -1,4 +1,4 @@
-# STEAMplay - bench test sheet (v0.8.0)
+# STEAMplay - bench test sheet (v0.9.0)
 
 Load the extension's test project (`test.ts`) onto a micro:bit V2.
 The screen shows **S** (single), **D** (double), **L** (long). A+logo / B+logo show S or L with the centre dot.
@@ -7,7 +7,10 @@ Contacts: wire P1 to GND through a switch or swinging contact; the bottom row co
 Pin stop: a push button between P2 and GND. Beat light: an LED and resistor from P8 to GND.
 Rows 1–27 are from v0.1.0; rows 28–50 from v0.2.0; rows 51–64 from v0.3.0; rows with letters (eg 41b) are newer.
 
-**New in v0.8.0, test these first:**
+**New in v0.9.0, test these first:**
+- New song: "Christmas: Jingle Bells (long version)" (ear-check 51). It plays the verse ("Dashing through the snow …") then the chorus. The old "Christmas: Jingle Bells" (chorus only) is unchanged.
+
+**From v0.8.0 (test if not done yet):**
 - New block "sync pin [P1] to [song] every [3] notes, starting on note [1]". Row 41m.
 - A+B now works with MakeCode's own simulator A+B button (it appears when an A+B block is used). Row 8b.
 - LICENSE now includes Kitronik's MIT notice. Sync pin hover note: "(choose the same song)".
@@ -215,6 +218,7 @@ Mark each one: sounds right / wrong notes / too fast / too slow.
 | 48 | Nursery: Hickory Dickory Dock | | |
 | 49 | Nursery: Humpty Dumpty | | |
 | 50 | Christmas: The Twelve Days of Christmas (third day: "On the third day … in a pear tree") | | |
+| 51 | Christmas: Jingle Bells (long version): verse "Dashing through the snow …", then the chorus | | |
 
 ## Band (2–3 micro:bits)
 
